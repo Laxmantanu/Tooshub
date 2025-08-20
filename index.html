@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MultiToolsHub - 50+ Free Online Tools</title>
+  <meta name="description" content="Access 50+ free online tools for finance, education, health, text/file conversion, and entertainment.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-dark: #3a0ca3;
+      --primary-light: #4895ef;
+      --secondary: #f72585;
+      --accent: #4cc9f0;
+      --success: #4ade80;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --light: #f8fafc;
+      --dark: #1e293b;
+      --gray: #64748b;
+      --light-gray: #e2e8f0;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      padding-top: 80px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Header Styles */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      padding: 0.8rem 0;
+      z-index: 1000;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo i {
+      color: var(--secondary);
+    }
+
+    .nav {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav a:hover {
+      color: var(--primary);
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      text-align: center;
+      padding: 4rem 1rem;
+      border-radius: var(--radius);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: rotate(-15deg);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+      position: relative;
+    }
+
+    .search-box {
+      max-width: 500px;
+      margin: 1.5rem auto;
+      position: relative;
+    }
+
+    #tool-search {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      border-radius: 50px;
+      border: none;
+      font-size: 1rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    #tool-search:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3);
+    }
+
+    #search-btn {
+      position: absolute;
+      right: 5px;
+      top: 5px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    #search-btn:hover {
+      background: var(--primary-dark);
+      transform: rotate(15deg);
+    }
+
+    /* Categories Navigation */
+    .categories-nav {
+      display: flex;
+      overflow-x: auto;
+      padding: 1rem 0;
+      background: var(--light);
+      position: sticky;
+      top: 80px;
+      z-index: 99;
+      scrollbar-width: none;
+      margin-bottom: 1rem;
+    }
+
+    .categories-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-btn {
+      padding: 0.6rem 1.2rem;
+      margin: 0 0.5rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: var(--light-gray);
+      color: var(--dark);
+      font-weight: 500;
+      transition: var(--transition);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .category-btn:hover {
+      background: var(--primary-light);
+      color: white;
+    }
+
+    .category-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .tool-card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: var(--transition);
+      border-top: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .tool-icon {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      background: rgba(67, 97, 238, 0.1);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tool-card h3 {
+      margin: 0.5rem 0;
+      color: var(--dark);
+      font-size: 1.2rem;
+    }
+
+    .tool-card p {
+      color: var(--gray);
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .tool-category {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background: var(--light-gray);
+      color: var(--dark);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Tool Container */
+    .tool-container {
+      max-width: 800px;
+      margin: 2rem auto 3rem;
+      padding: 2rem;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .tool-container.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .tool-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    .tool-header i {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-right: 1rem;
+    }
+
+    .back-btn {
+      background: var(--light-gray);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-right: 1rem;
+      transition: var(--transition);
+    }
+
+    .back-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--light-gray);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--light-gray);
+      color: var(--dark);
+    }
+
+    .btn-secondary:hover {
+      background: var(--gray);
+      color: white;
+    }
+
+    .result-container {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .result-container.show {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #fff;
+      padding: 3rem 0 2rem;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .footer-section h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background: var(--primary);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+      transform: translateX(5px);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        padding-top: 70px;
+      }
+      
+      .header-container {
+        padding: 0 1rem;
+      }
+      
+      .nav {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 80%;
+        height: calc(100vh - 70px);
+        background: white;
+        flex-direction: column;
+        padding: 2rem;
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition);
+        z-index: 999;
+      }
+      
+      .nav.active {
+        left: 0;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .tool-container {
+        padding: 1.5rem;
+      }
+      
+      .categories-nav {
+        top: 70px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 2rem 1rem;
+      }
+      
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .category-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container header-container">
+    <a href="#" class="logo">
+      <i class="fas fa-tools"></i>
+      MultiToolsHub
+    </a>
+    
+    <button class="mobile-menu-btn" id="mobile-menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <ul class="nav" id="nav">
+      <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="#"><i class="fas fa-fire"></i> Popular Tools</a></li>
+      <li><a href="#"><i class="fas fa-info-circle"></i> About</a></li>
+      <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero">
+    <h1>50+ Free Online Tools</h1>
+    <p>Finance, Education, Health, File, Fun, Travel - সব এক জায়গায়!</p>
+    <div class="search-box">
+      <input type="text" id="tool-search" placeholder="Search tools...">
+      <button id="search-btn"><i class="fas fa-search"></i></button>
+    </div>
+  </section>
+
+  <div class="categories-nav">
+    <button class="category-btn active" data-category="all">
+      <i class="fas fa-th"></i> All
+    </button>
+    <button class="category-btn" data-category="finance">
+      <i class="fas fa-dollar-sign"></i> Finance
+    </button>
+    <button class="category-btn" data-category="education">
+      <i class="fas fa-graduation-cap"></i> Education
+    </button>
+    <button class="category-btn" data-category="health">
+      <i class="fas fa-heartbeat"></i> Health
+    </button>
+    <button class="category-btn" data-category="file">
+      <i class="fas fa-file-alt"></i> File/Text
+    </button>
+    <button class="category-btn" data-category="fun">
+      <i class="fas fa-gamepad"></i> Fun
+    </button>
+    <button class="category-btn" data-category="travel">
+      <i class="fas fa-plane"></i> Travel
+    </button>
+  </div>
+
+  <div class="tools-grid" id="tools-container"></div>
+  <div id="tool-containers"></div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>MultiToolsHub</h3>
+        <p>Your one-stop destination for all free online tools. We provide 50+ tools to make your life easier.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Popular Tools</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Top Categories</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Finance Tools</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Education Tools</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Health Calculators</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Text Converters</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2025 MultiToolsHub - All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// All tools data with icons
+const tools = [
+  // Finance
+  {id:"emi", name:"EMI Calculator", cat:"finance", desc:"Calculate loan EMI", icon:"fas fa-calculator", func:emiTool},
+  {id:"fd", name:"FD Calculator", cat:"finance", desc:"Fixed Deposit returns", icon:"fas fa-piggy-bank", func:fdTool},
+  {id:"sip", name:"SIP Calculator", cat:"finance", desc:"Mutual Fund SIP returns", icon:"fas fa-chart-line", func:sipTool},
+  // Education
+  {id:"age", name:"Age Calculator", cat:"education", desc:"Find exact age", icon:"fas fa-birthday-cake", func:ageTool},
+  {id:"cgpa", name:"CGPA to %", cat:"education", desc:"Convert CGPA to Percentage", icon:"fas fa-percentage", func:cgpaTool},
+  {id:"words", name:"Word Counter", cat:"education", desc:"Count words & chars", icon:"fas fa-font", func:wordTool},
+  // Health
+  {id:"bmi", name:"BMI Calculator", cat:"health", desc:"Body Mass Index", icon:"fas fa-weight", func:bmiTool},
+  {id:"calorie", name:"Calorie Calculator", cat:"health", desc:"Estimate calories need", icon:"fas fa-apple-alt", func:calorieTool},
+  // File/Text
+  {id:"case", name:"Case Converter", cat:"file", desc:"Upper/Lowercase text", icon:"fas fa-exchange-alt", func:caseTool},
+  {id:"remove-space", name:"Remove Extra Spaces", cat:"file", desc:"Clean text spaces", icon:"fas fa-text-width", func:spaceTool},
+  // Fun
+  {id:"password", name:"Password Generator", cat:"fun", desc:"Strong random password", icon:"fas fa-key", func:passwordTool},
+  {id:"flip", name:"Coin Flip", cat:"fun", desc:"Flip a coin", icon:"fas fa-coins", func:flipTool},
+  {id:"dice", name:"Roll Dice", cat:"fun", desc:"Roll a dice", icon:"fas fa-dice", func:diceTool},
+  // Travel
+  {id:"unit", name:"Unit Converter", cat:"travel", desc:"Length, weight, temp", icon:"fas fa-ruler-combined", func:unitTool},
+  {id:"timezone", name:"Time Zone Converter", cat:"travel", desc:"Convert between zones", icon:"fas fa-globe", func:timezoneTool}
+];
+
+// Render tools
+const grid = document.getElementById("tools-container");
+const containers = document.getElementById("tool-containers");
+
+function renderTools() {
+  grid.innerHTML = "";
+  tools.forEach(t => {
+    let card = document.createElement("div");
+    card.className = `tool-card ${t.cat}`;
+    card.innerHTML = `
+      <div class="tool-icon">
+        <i class="${t.icon}"></i>
+      </div>
+      <h3>${t.name}</h3>
+      <p>${t.desc}</p>
+      <span class="tool-category">${t.cat}</span>
+    `;
+    card.onclick = () => openTool(t);
+    grid.appendChild(card);
+  });
+}
+
+renderTools();
+
+// Open tool
+function openTool(tool) {
+  containers.innerHTML = "";
+  let div = document.createElement("div");
+  div.className = "tool-container active";
+  div.innerHTML = `
+    <div class="tool-header">
+      <button class="back-btn" onclick="closeTool()"><i class="fas fa-arrow-left"></i></button>
+      <i class="${tool.icon}"></i>
+      <h2>${tool.name}</h2>
+    </div>
+    <div class="tool-body"></div>
+    <div class="result-container" id="result-${tool.id}"></div>
+  `;
+  containers.appendChild(div);
+  tool.func(div.querySelector(".tool-body"), document.getElementById(`result-${tool.id}`));
+  window.scrollTo({ top: containers.offsetTop - 80, behavior: 'smooth' });
+}
+
+// Close tool
+function closeTool() {
+  containers.innerHTML = "";
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ---------------------- Tools Functions -------------------
+function emiTool(body, res) {
+  body.innerHTML = `
+    <div class="form-group">
+      <label for="loan"><i class="fas fa-money-bill-wave"></i> Loan Amount (₹)</label>
+      <input id="loan" type="number" placeholder="Enter loan amount">
+    </div>
+    <div class="form-group">
+      <label for="rate"><i class="fas fa-percent"></i> Interest Rate (%)</label>
+      <input id="rate" type="number" placeholder="Enter interest rate" step="0.01">
+    </div>
+    <div class="form-group">
+      <label for="months"><i class="fas fa-calendar-alt"></i> Tenure (months)</label>
+      <input id="months" type="number" placeholder="Enter tenure in months"
